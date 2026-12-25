@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -22,7 +24,7 @@ android {
         // local.properties or pass -PprismServer=https://your-server.example
         val prismServer = System.getenv("PRISM_SERVER")?.takeIf { it.isNotBlank() }
             ?: (project.findProperty("prismServer") as String?)
-            ?: java.util.Properties().apply {
+            ?: Properties().apply {
                 val f = rootProject.file("local.properties")
                 if (f.exists()) f.inputStream().use { load(it) }
             }.getProperty("prismServer")
