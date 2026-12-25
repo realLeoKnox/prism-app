@@ -48,3 +48,56 @@ APK output: `app/build/outputs/apk/debug/`.
 
 - A running prism-mail server (aggregation mode) reachable over HTTPS
 - Android 8.0+ (minSdk 26)
+
+---
+
+# Prism App（中文）
+
+[prism-mail](https://github.com/ashvvvvv/prism-mail) 自托管邮箱聚合服务的安卓客户端。登录你自己的 prism-mail 实例，在一个 App 里按收件域名分组查看所有聚合邮箱。
+
+## 功能
+
+- 按域 / 收件人分组，未读数一目了然
+- 全局或关键词一键已读、一键删除（操作前确认封数）
+- 列表左滑：已读 / 星标 / 删除（删除可撤销）
+- 搜索、写信、HTML 邮件渲染
+- 可选 FCM 新邮件推送
+
+## 自己构建
+
+### 1. 填服务端地址
+
+默认服务器在构建时注入。在 `local.properties` 里加一行：
+
+```properties
+prismServer=https://your-prism-server.example
+```
+
+或者命令行传参：`./gradlew assembleDebug -PprismServer=https://your-prism-server.example`
+
+留空也可以，登录页手动输入地址。
+
+### 2. 换 logo（可选）
+
+启动图标在 `app/src/main/res/mipmap-*/`（浅色）和 `mipmap-night-*/`（深色）。把各密度目录下的 `ic_launcher.png`、`ic_launcher_round.png`、`ic_launcher_foreground.png`、`ic_launcher_monochrome.png` 换成你自己的图即可。默认是线条棱镜标志。
+
+### 3. 开启推送（可选）
+
+建一个 Firebase 项目，注册安卓应用（包名 `app.prism.mail` 或你改后的包名），下载 `google-services.json` 放到 `app/` 目录。不放也能正常构建运行，只是没有推送。服务端也需要配置 FCM 渠道。
+
+### 4. 改包名（可选）
+
+默认包名 `app.prism.mail`。改 `app/build.gradle.kts` 里的 `namespace` 和 `applicationId`，并把 `app/src/main/java/` 下的 Kotlin 源码目录对应改名。
+
+### 5. 构建
+
+```bash
+./gradlew assembleDebug
+```
+
+APK 输出在 `app/build/outputs/apk/debug/`。
+
+## 要求
+
+- 一台可通过 HTTPS 访问的 prism-mail 服务器（聚合模式）
+- Android 8.0+（minSdk 26）
