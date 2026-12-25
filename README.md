@@ -101,3 +101,11 @@ APK 输出在 `app/build/outputs/apk/debug/`。
 
 - 一台可通过 HTTPS 访问的 prism-mail 服务器（聚合模式）
 - Android 8.0+（minSdk 26）
+
+## License
+
+MIT + NO CLAUDE. See [LICENSE](LICENSE).
+
+## 许可证
+
+MIT + NO CLAUDE，详见 [LICENSE](LICENSE)。
