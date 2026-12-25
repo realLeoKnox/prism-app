@@ -20,7 +20,8 @@ android {
         versionName = "0.2.0"
         // Default server injected at build time: set prismServer in
         // local.properties or pass -PprismServer=https://your-server.example
-        val prismServer = (project.findProperty("prismServer") as String?)
+        val prismServer = System.getenv("PRISM_SERVER")?.takeIf { it.isNotBlank() }
+            ?: (project.findProperty("prismServer") as String?)
             ?: java.util.Properties().apply {
                 val f = rootProject.file("local.properties")
                 if (f.exists()) f.inputStream().use { load(it) }
